@@ -61,7 +61,10 @@ HOME_DIR/((www)|(web)|(public_html))(/.*)?/logs(/.*)?	gen_context(system_u:objec
 /usr/lib/lighttpd(/.*)?		gen_context(system_u:object_r:httpd_modules_t,s0)
 
 /usr/bin/apache(2)?		--	gen_context(system_u:object_r:httpd_exec_t,s0)
-/usr/bin/apachectl		--	gen_context(system_u:object_r:httpd_exec_t,s0)
+# (open)SUSE only for bsc#1285402: on fedora apachectl is httpd_exec_t, but since on (open)SUSE start_apache2 is 
+# httpd_initrc_exec_t we need to label this as well, since other option is httpd_t -> httpd_initrc_t -> back.
+# Might need to be changed if we find issues with this:
+/usr/bin/apachectl		--	gen_context(system_u:object_r:httpd_initrc_exec_t,s0)
 /usr/bin/apache-ssl(2)?	--	gen_context(system_u:object_r:httpd_exec_t,s0)
 /usr/bin/cherokee		--	gen_context(system_u:object_r:httpd_exec_t,s0)
 /usr/bin/httpd\.event		--	gen_context(system_u:object_r:httpd_exec_t,s0)
