@@ -468,7 +468,8 @@ optional_policy(`
 	systemd_read_logind_sessions_files(wicked_t)
 	systemd_dbus_chat_logind(wicked_t)
 	systemd_dbus_chat_hostnamed(wicked_t)
-    systemd_hostnamed_manage_config(wicked_t)
+    systemd_filetrans_named_hostname(wicked_t)
+    systemd_hostnamed_manage_config_files(wicked_t)
     systemd_start_systemd_services(wicked_t)
     systemd_config_generic_services(wicked_t)
 
