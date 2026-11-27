@@ -113,6 +113,8 @@ HOME_DIR/\.dmrc.*	--	gen_context(system_u:object_r:xdm_home_t,s0)
 /usr/libexec/plasma-login-greeter	--	gen_context(system_u:object_r:xdm_exec_t,s0)
 /usr/libexec/plasmalogin-helper.*	--	gen_context(system_u:object_r:xdm_exec_t,s0)
 
+/usr/bin/mddm         	--	gen_context(system_u:object_r:xdm_exec_t,s0)
+/usr/bin/mddm-greeter.*  	--	gen_context(system_u:object_r:xdm_exec_t,s0)
 /usr/bin/sddm         	--	gen_context(system_u:object_r:xdm_exec_t,s0)
 /usr/bin/sddm-greeter  	--	gen_context(system_u:object_r:xdm_exec_t,s0)
 /usr/lib/sddm/sddm-helper  	--	gen_context(system_u:object_r:xdm_exec_t,s0)
@@ -167,6 +169,7 @@ ifndef(`distro_debian',`
 /var/lib/gdm(3)?(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
 /var/lib/greetd(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
 /var/lib/plasmalogin(/.*)?	gen_context(system_u:object_r:xdm_var_lib_t,s0)
+/var/lib/mddm(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
 /var/lib/sddm(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
 /var/lib/lxdm(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
 /var/lib/lightdm(/.*)?		gen_context(system_u:object_r:xdm_var_lib_t,s0)
@@ -188,6 +191,7 @@ ifndef(`distro_debian',`
 /var/log/XFree86.*	--	gen_context(system_u:object_r:xserver_log_t,s0)
 /var/log/Xorg.*		--	gen_context(system_u:object_r:xserver_log_t,s0)
 /var/log/nvidia-installer\.log.* --	gen_context(system_u:object_r:xserver_log_t,s0)
+/var/log/nvtopps(/.*)?		gen_context(system_u:object_r:xserver_log_t,s0)
 
 /var/spool/[mg]dm(/.*)?	 	gen_context(system_u:object_r:xdm_spool_t,s0)
 
@@ -206,6 +210,7 @@ ifndef(`distro_debian',`
 /run/xauth(/.*)?		gen_context(system_u:object_r:xdm_var_run_t,s0)
 /run/xdmctl(/.*)?		gen_context(system_u:object_r:xdm_var_run_t,s0)
 /run/plasmalogin(/.*)?	gen_context(system_u:object_r:xdm_var_run_t,s0)
+/run/mddm(/.*)?		gen_context(system_u:object_r:xdm_var_run_t,s0)
 /run/sddm(/.*)?		gen_context(system_u:object_r:xdm_var_run_t,s0)
 /run/greetd[^/]*\.sock	-s	gen_context(system_u:object_r:xdm_var_run_t,s0)
 /run/greetd\.run		--	gen_context(system_u:object_r:xdm_var_run_t,s0)

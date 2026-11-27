@@ -592,7 +592,7 @@ optional_policy(`
 optional_policy(`
 	systemd_allow_mount_dir(init_t)
 	systemd_allow_create_mount_dir(init_t)
-	systemd_hostnamed_delete_config(init_t)
+	systemd_hostnamed_manage_config_files(init_t)
 	systemd_manage_conf_files(init_t)
 	systemd_rw_networkd_tmpfs_files(init_t)
 	systemd_machined_create_pid_lnk_files(init_t)
@@ -843,7 +843,6 @@ optional_policy(`
 	dbus_system_bus_client(init_t)
 	dbus_delete_pid_files(init_t)
 	dbus_manage_session_tmp_dirs(init_t)
-	dbus_mounton_pid_sock_files(init_t)
 	dbus_read_pid_sock_files(init_t)
 	dbus_watch_pid_sock_files(init_t)
 	dbus_use_system_bus_fds(init_t)

@@ -1106,7 +1106,7 @@ manage_lnk_files_pattern(systemd_hostnamed_t, hostname_etc_t, hostname_etc_t)
 files_etc_filetrans(systemd_hostnamed_t, hostname_etc_t, file)
 init_pid_filetrans(systemd_hostnamed_t, hostname_etc_t, file )
 
-allow systemd_hostnamed_t systemd_hwdb_etc_t:file read;
+allow systemd_hostnamed_t systemd_hwdb_etc_t:file read_file_perms;
 
 kernel_dgram_send(systemd_hostnamed_t)
 kernel_read_xen_state(systemd_hostnamed_t)
@@ -1695,7 +1695,7 @@ permissive systemd_integritysetup_generator_t;
 
 ### ssh generator
 allow systemd_ssh_generator_t self:vsock_socket create;
-allow systemd_ssh_generator_t vsock_device_t:chr_file { read_chr_file_perms };
+dev_read_vsock(systemd_ssh_generator_t)
 
 kernel_read_sysctl(systemd_ssh_generator_t)
 
@@ -2117,6 +2117,7 @@ allow systemd_sleep_t systemd_unit_file_t:service { start stop };
 manage_files_pattern(systemd_sleep_t, systemd_sleep_var_lib_t, systemd_sleep_var_lib_t)
 
 kernel_dgram_send(systemd_sleep_t)
+kernel_read_fs_sysctls(systemd_sleep_t)
 
 corecmd_exec_bin(systemd_sleep_t)
 corecmd_exec_shell(systemd_sleep_t)
