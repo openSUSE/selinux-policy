@@ -40,6 +40,10 @@
 /var/run/lock /var/lock
 /usr/local /usr
 
+## for gitweb
+/srv/git /var/lib/git
+/usr/share/gitweb /var/www/git
+
 ## for tftp
 /srv/tftpboot /var/lib/tftpboot
 
