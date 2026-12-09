@@ -84,3 +84,6 @@
 
 ## for krb5
 /var/lib/kerberos /var/kerberos
+
+## for named
+/var/lib/named /var/named
