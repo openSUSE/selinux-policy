@@ -129,6 +129,13 @@ gen_tunable(httpd_can_network_relay, false)
 gen_tunable(httpd_can_connect_zabbix, false)
 
 ## <desc>
+##	<p>
+##	Allow http daemon to connect to the RMT (rmt-server) backend
+##	</p>
+## </desc>
+gen_tunable(httpd_can_connect_rmt, false)
+
+## <desc>
 ##  <p>
 ##  Allow http daemon to connect to mythtv
 ##  </p>
@@ -630,6 +637,11 @@ corenet_tcp_bind_puppet_port(httpd_t)
 # Signal self for shutdown
 tunable_policy(`httpd_graceful_shutdown',`
 	corenet_tcp_connect_http_port(httpd_t)
+')
+
+# Reverse proxy to the RMT (rmt-server) backend
+tunable_policy(`httpd_can_connect_rmt',`
+	corenet_tcp_connect_rmt_port(httpd_t)
 ')
 
 dev_read_sysfs(httpd_t)
