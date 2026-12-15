@@ -648,6 +648,7 @@ auth_filetrans_admin_home_content(login_pgm)
 auth_filetrans_home_content(login_pgm)
 auth_filetrans_auth_home_content(login_pgm)
 auth_create_lastlog(login_pgm)
+auth_use_wtmpdbd_varlink_sockets(login_pgm)
 
 # needed for afs - https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=253321
 kernel_search_network_sysctl(login_pgm)
