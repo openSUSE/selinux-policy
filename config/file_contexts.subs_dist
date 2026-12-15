@@ -85,5 +85,8 @@
 ## for krb5
 /var/lib/kerberos /var/kerberos
 
+## for munin & munin-node
+/usr/lib/munin /usr/share/munin
+
 ## for named
 /var/lib/named /var/named
